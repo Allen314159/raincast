@@ -1,20 +1,50 @@
 [
   {
     "slug": "2023-05-26-0813",
-    "name": "2023-05-26 08:13 event",
-    "startTime": "2023-05-26T08:13:00.000Z",
-    "description": "Curated event window from the May 2023 radar archive."
+    "name": "Nha Be radar, May 2023, window w3647",
+    "startTime": "2023-05-26T08:13:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-26T08:13:03Z; local UTC+7 2023-05-26T15:13:03+07:00; archive start index 3647; time basis raw-verified; measured heavy-rain fraction 0.062763214111."
   },
   {
     "slug": "2023-05-26-1703",
-    "name": "2023-05-26 17:03 event",
-    "startTime": "2023-05-26T17:03:00.000Z",
-    "description": "Curated event window from the May 2023 radar archive."
+    "name": "Nha Be radar, May 2023, window w3700",
+    "startTime": "2023-05-26T17:03:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-26T17:03:03Z; local UTC+7 2023-05-27T00:03:03+07:00; archive start index 3700; time basis raw-verified; measured heavy-rain fraction 0.005889256795."
+  },
+  {
+    "slug": "2023-05-26-2103",
+    "name": "Nha Be radar, May 2023, window w3724",
+    "startTime": "2023-05-26T21:03:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-26T21:03:03Z; local UTC+7 2023-05-27T04:03:03+07:00; archive start index 3724; time basis raw-verified; measured heavy-rain fraction 0.023605982463."
+  },
+  {
+    "slug": "2023-05-27-0433",
+    "name": "Nha Be radar, May 2023, window w3769",
+    "startTime": "2023-05-27T04:33:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-27T04:33:03Z; local UTC+7 2023-05-27T11:33:03+07:00; archive start index 3769; time basis derived from frame-count consistency; measured heavy-rain fraction 0.020620981852."
+  },
+  {
+    "slug": "2023-05-27-1233",
+    "name": "Nha Be radar, May 2023, window w3817",
+    "startTime": "2023-05-27T12:33:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-27T12:33:03Z; local UTC+7 2023-05-27T19:33:03+07:00; archive start index 3817; time basis derived from frame-count consistency; measured heavy-rain fraction 0.000153859456."
   },
   {
     "slug": "2023-05-28-1903",
-    "name": "2023-05-28 19:03 event",
-    "startTime": "2023-05-28T19:03:00.000Z",
-    "description": "Curated event window from the May 2023 radar archive."
+    "name": "Nha Be radar, May 2023, window w4000",
+    "startTime": "2023-05-28T19:03:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-28T19:03:03Z; local UTC+7 2023-05-29T02:03:03+07:00; archive start index 4000; time basis derived from frame-count consistency; measured heavy-rain fraction 0.000310897827."
+  },
+  {
+    "slug": "2023-05-30-0603",
+    "name": "Nha Be radar, May 2023, window w4210",
+    "startTime": "2023-05-30T06:03:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-30T06:03:03Z; local UTC+7 2023-05-30T13:03:03+07:00; archive start index 4210; time basis derived from frame-count consistency; measured heavy-rain fraction 0.012554804484."
+  },
+  {
+    "slug": "2023-05-31-0533",
+    "name": "Nha Be radar, May 2023, window w4351",
+    "startTime": "2023-05-31T05:33:03Z",
+    "description": "Radar product nhb_2023_05.npz; UTC 2023-05-31T05:33:03Z; local UTC+7 2023-05-31T12:33:03+07:00; archive start index 4351; time basis derived from frame-count consistency; measured heavy-rain fraction 0.026305516561."
   }
 ]

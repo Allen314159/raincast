@@ -75,11 +75,22 @@ def build_event_arrays(
     return selected[:6].copy(), selected[6:].copy()
 
 
-def heavy_target_count(frames: Sequence[np.ndarray] | np.ndarray) -> int:
+def heavy_target_count(
+    frames: Sequence[np.ndarray] | np.ndarray,
+    *,
+    threshold_mm_h: float = 10.0,
+    z_r_pair: tuple[float, float] = (61.75, 1.61),
+) -> int:
     """Count heavy-rain pixels in the six target frames of a twelve-frame window."""
     from app.preprocess import heavy_rain_mask
 
     array = np.asarray(frames)
     if array.ndim != 3 or array.shape[0] != 12:
         raise ValueError("an event must contain twelve single-channel frames")
-    return int(np.count_nonzero(heavy_rain_mask(array[6:])))
+    return int(
+        np.count_nonzero(
+            heavy_rain_mask(
+                array[6:], threshold_mm_h=threshold_mm_h, z_r_pair=z_r_pair
+            )
+        )
+    )
