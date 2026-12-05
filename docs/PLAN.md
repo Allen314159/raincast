@@ -23,18 +23,18 @@
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Evidence closure (audits) | A, B, B3, C, D, E done and thesis PDF read; decisions below await your OK; **next: Phase 1** |
-| 1 | Baseline and hygiene (docs only) | done (audit E report still missing from `docs/audits/`) |
-| 2 | Model port (thesis network) | done; golden check against thesis classes not evidenced (see 2b) |
-| 2b | Golden checks (model and threshold vs thesis code) | not started |
-| 3 | Normalisation, threshold, metrics contract | done |
-| 4 | Event builder and curated events (local data only) | partial: scripts done, 3 events built, `manifest.json` missing, `check_events.py` fails |
-| 4b | Finish events and manifest | not started |
-| 5 | Real-run and evaluation gate | done, `docs/RESULTS.md` exists (owner confirms the GO/NO-GO table) |
-| 6 | Web/DB hardening | code, migration and seed done on `fix/web-api-contract`; **not merged**; worktree has unreviewed uncommitted changes |
-| 7 | End-to-end smoke test | not started |
-| 8A / 8B / 8C | UI: shell + events page / event page / history page | not started |
-| 9 | Docker and CI | not started |
+| 0 | Evidence closure (audits) | A, B, B3, C, D, E done and thesis PDF read; D1–D5 and D8–D11 decided (D6/D7 TBD, D12 awaiting OK) |
+| 1 | Baseline and hygiene (docs only) | done on `main` (audit E report still missing from `docs/audits/`) |
+| 2 | Model port (thesis network) | done on `main` |
+| 2b | Golden checks (model and threshold vs thesis code) | done on `main` (model and threshold diffs = 0 recorded in `docs/RESULTS.md`) |
+| 3 | Normalisation, threshold, metrics contract | done on `main` |
+| 4 | Event builder and curated events (local data only) | done on `main` (scripts merged; 8-event manifest completed in 4b) |
+| 4b | Finish events and manifest | done on `fix/pre-docker-hygiene` (8 curated events, `manifest.json`, `check_events.py` passes) |
+| 5 | Real-run and evaluation gate | done on `main` (GO gate passed; `docs/RESULTS.md` merged) |
+| 6 | Web/DB hardening | done on `main` (migration, seed, hardened API routes merged) |
+| 7 | End-to-end smoke test | done on `main` (`scripts/smoke-e2e.mjs` and `docs/SMOKE.md` merged) |
+| 8A / 8B / 8C | UI: shell + events page / event page / history page | done on `main` (events, event forecast, and history pages merged) |
+| 9 | Docker and CI | not started (partial db-only `docker-compose.yml` exists; next phase) |
 | 10 | Release: deployment decision, README, claims audit | not started |
 | 11 | Interview readiness | not started |
 
