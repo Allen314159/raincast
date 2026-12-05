@@ -35,18 +35,86 @@ npm test
 npm run build
 ```
 
-## Database (Docker)
+## Run with Docker
 
-```bash
-docker compose up -d db
-docker compose ps
-docker compose down
+`docker-compose.yml` runs three services: `db` (`postgres:16.9`), `api`
+(FastAPI + CPU-only PyTorch), and `web` (Next.js). Model weights and radar
+`.npz` files are never baked into images; they are mounted read-only from host
+paths configured in `.env`.
+
+### Quick start (no checkpoint or radar data required)
+
+From a fresh clone (PowerShell):
+
+```powershell
+copy .env.example .env
+docker compose up --build
 ```
 
-- `docker compose down` keeps the database data volume for the next run.
-- `docker compose down -v` deletes the database volume and all stored data.
-- The Postgres service listens on port `5433` because a local Windows PostgreSQL service already uses port `5432`.
-- The required environment variables are `POSTGRES_PASSWORD` in the repository root `.env` and the app-level `DATABASE_URL` in `apps/web/.env`.
+On startup, `web` applies Prisma migrations (`prisma migrate deploy`), seeds
+the curated event metadata (`prisma/seed.ts`), and starts Next.js on
+`http://localhost:3000`. The inference service listens on
+`http://localhost:8000`, and PostgreSQL is published on `127.0.0.1:5433`
+(change `POSTGRES_PORT` in `.env` if needed).
+
+With the default `.env.example` values, `MODEL_HOST_DIR` and `EVENTS_HOST_DIR`
+point to empty placeholder directories (`./docker/empty-models` and
+`./docker/empty-events`). All three containers start and pass healthchecks:
+
+- `http://localhost:3000/` and `GET http://localhost:3000/api/events` list the
+  seeded events.
+- `GET http://localhost:8000/health` returns HTTP `200` with
+  `{"status":"ok","modelLoaded":false,"modelVersion":"convlstm-77000"}`.
+- `POST http://localhost:3000/api/forecasts` returns HTTP `503` with the
+  standard error shape:
+  `{"error":{"code":"INFERENCE_503","message":"Inference model is unavailable"}}`.
+
+### Mount the local checkpoint and event files
+
+To run real forecasts, edit `.env` to point `MODEL_HOST_DIR` and
+`EVENTS_HOST_DIR` at your local directories (mounted read-only at `/models`
+and `/data/events` inside `api`):
+
+```dotenv
+MODEL_HOST_DIR=E:/Project/raincast/services/inference/app/checkpoint
+EVENTS_HOST_DIR=E:/Project/raincast/services/inference/data/events
+MODEL_PATH=/models/encoder_forecaster_77000.pth
+MODEL_VERSION=convlstm-77000
+```
+
+Then start (or recreate) the stack:
+
+```powershell
+docker compose up --build -d --wait
+docker compose ps
+```
+
+Verify the full stack with the end-to-end smoke script:
+
+```powershell
+node scripts/smoke-e2e.mjs
+```
+
+Example output from a verified clean-clone compose run (timings and byte sizes
+vary by machine and first event):
+
+```text
+PASS inference health - 66 bytes in 139 ms; modelVersion=convlstm-77000
+PASS list events - 8 event(s), 2945 bytes in 18 ms
+PASS create forecast - 3050964 bytes in 2220 ms; frame counts=6/6/6; latencyMs=2059
+PASS forecast history - 424 bytes in 15 ms; runId found
+PASS unknown event - 64 bytes in 10 ms; status=404
+PASS invalid JSON body - 80 bytes in 11 ms; status=400
+Smoke test passed - total 2422 ms
+```
+
+### Stopping and database-only mode
+
+- `docker compose up -d db` starts only PostgreSQL for running `web` and `api`
+  directly on the host.
+- `docker compose down` stops containers while keeping the `raincast_pgdata`
+  volume.
+- `docker compose down -v` stops containers and deletes the database volume.
 
 ## Run the inference service
 
