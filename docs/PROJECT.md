@@ -148,7 +148,7 @@ raincast/
   "modelVersion": "convlstm-77000",
   "thresholdMmPerHour": 10,
   "leadMinutes": [10, 20, 30, 40, 50, 60],
-  "frames": {                       // base64 PNG, 360x360, colour-mapped dBZ
+  "frames": {                       // base64 PNG, 512x512, colour-mapped dBZ
     "observed":    ["<b64>", "..."],   // 6 items (target frames)
     "convlstm":    ["<b64>", "..."],   // 6 items
     "persistence": ["<b64>", "..."]    // 6 items
