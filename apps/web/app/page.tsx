@@ -1,6 +1,9 @@
 import { prisma } from "../src/lib/prisma";
 import EventCard from "./components/EventCard";
 
+// Always query PostgreSQL at request time so image builds without a database never cache an error state.
+export const dynamic = "force-dynamic";
+
 export default async function EventsPage() {
   let events;
   let dbError = false;
