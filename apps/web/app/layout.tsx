@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import DisclaimerBanner from "./components/DisclaimerBanner";
 
 export const metadata: Metadata = {
-  title: "RainCast",
+  title: "RainCast — Radar Nowcasting Workbench",
   description:
     "Research demo comparing ConvLSTM radar nowcast with observations and persistence baseline.",
 };
@@ -15,10 +15,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <Header />
         <DisclaimerBanner />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6">
           {children}
         </main>
         <Footer />
