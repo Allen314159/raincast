@@ -7,6 +7,9 @@ interface EventPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Resolve slugs dynamically on the server so unknown slugs return HTTP 404 before streaming.
+export const dynamic = "force-dynamic";
+
 export default async function EventPage({ params }: EventPageProps) {
   const { slug } = await params;
 
