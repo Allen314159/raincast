@@ -1,3 +1,4 @@
+import type { RadarEvent } from "@prisma/client";
 import { prisma } from "../src/lib/prisma";
 import EventCard from "./components/EventCard";
 
@@ -5,7 +6,7 @@ import EventCard from "./components/EventCard";
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
-  let events;
+  let events: RadarEvent[] = [];
   let dbError = false;
 
   try {
