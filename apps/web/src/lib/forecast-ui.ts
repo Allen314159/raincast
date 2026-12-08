@@ -1,13 +1,68 @@
 export type MetricValue = number | null;
 
+export type MetricKey = "csi" | "pod" | "far" | "bias";
+
 export interface ChartPoint {
   x: number;
   y: number | null;
   value: MetricValue;
 }
 
+export interface MetricComparison {
+  delta: number | null;
+  deltaLabel: string;
+  winner: "convlstm" | "persistence" | "tie" | null;
+}
+
+const TIE_EPSILON = 1e-6;
+
 export function formatMetric(value: MetricValue): string {
   return value === null ? "—" : value.toFixed(3);
+}
+
+/**
+ * Compare ConvLSTM against Persistence for a single categorical verification metric.
+ * Higher CSI/POD is better; lower FAR is better; BIAS closer to 1.0 is better.
+ */
+export function compareMetricModels(
+  metric: MetricKey,
+  convlstm: MetricValue,
+  persistence: MetricValue,
+): MetricComparison {
+  if (
+    convlstm === null ||
+    persistence === null ||
+    !Number.isFinite(convlstm) ||
+    !Number.isFinite(persistence)
+  ) {
+    return { delta: null, deltaLabel: "—", winner: null };
+  }
+
+  const delta = convlstm - persistence;
+  const formattedAbs = Math.abs(delta).toFixed(3);
+  const deltaLabel =
+    Math.abs(delta) < 0.0005
+      ? "0.000"
+      : `${delta > 0 ? "+" : "−"}${formattedAbs}`;
+
+  let scoreDiff: number;
+  if (metric === "csi" || metric === "pod") {
+    scoreDiff = convlstm - persistence;
+  } else if (metric === "far") {
+    scoreDiff = persistence - convlstm;
+  } else {
+    // BIAS = 1.0 is unbiased; compare distance from 1.0.
+    scoreDiff = Math.abs(persistence - 1) - Math.abs(convlstm - 1);
+  }
+
+  const winner =
+    Math.abs(scoreDiff) <= TIE_EPSILON
+      ? "tie"
+      : scoreDiff > 0
+        ? "convlstm"
+        : "persistence";
+
+  return { delta, deltaLabel, winner };
 }
 
 export function buildChartPoints(
